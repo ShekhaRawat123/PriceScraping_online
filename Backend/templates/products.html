@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Products</h2>
+
+<table id="products-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Source</th>
+            <th>Latest Price</th>
+            <th>Price History</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>
+                {% if product.image %}
+                    <img src="{{ product.image }}" width="80" alt="{{ product.name }}">
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>{{ product.source }}</td>
+            <td>₹{{ product.price }}</td>
+            <td>
+                <a class="view-btn" href="/product/{{ product.id }}/history">View History</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

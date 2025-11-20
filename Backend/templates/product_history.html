@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} - Price History</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>{{ product.name }} - Price History</h2>
+
+    <canvas id="priceChart" width="800" height="400"></canvas>
+
+<script>
+    const rawData = {{ history | tojson }};
+    const labels = rawData.map(item => item.date);
+    const priceHistory = rawData.map(item => item.price);
+
+    const ctx = document.getElementById('priceChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Price (₹)',
+                data: priceHistory,
+                borderWidth: 2,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                fill: false,
+                tension: 0.2
+            }]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: 'Date' }},
+                y: { title: { display: true, text: 'Price (₹)' }}
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
+
